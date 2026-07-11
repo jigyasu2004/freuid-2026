@@ -5,9 +5,8 @@ bona-fide. BPCER is the fraction of bona-fide samples incorrectly classified
 as attacks; APCER is the fraction of attacks incorrectly classified as
 bona-fide.
 
-The exact Kaggle evaluator remains the source of truth. In particular, its
-interpolation convention at 1% BPCER and whether the displayed score transforms
-AuDET must be verified against the competition's published evaluator.
+This implementation matches the organizer's published Kaggle evaluator:
+https://www.kaggle.com/code/irelic1/freuid-score
 """
 
 from __future__ import annotations
@@ -67,8 +66,8 @@ def det_curve(y_true: ArrayLike, y_score: ArrayLike) -> tuple[np.ndarray, np.nda
 
     n_attack = int(y.sum())
     n_bona_fide = int(y.size - n_attack)
-    bpcer = np.r_[0.0, false_fraud / n_bona_fide, 1.0]
-    apcer = np.r_[1.0, (n_attack - true_fraud) / n_attack, 0.0]
+    bpcer = np.r_[0.0, false_fraud / n_bona_fide]
+    apcer = np.r_[1.0, (n_attack - true_fraud) / n_attack]
     return bpcer, apcer
 
 
@@ -99,3 +98,25 @@ def det_metrics(
         n_attack=int(np.count_nonzero(y == 1)),
     )
 
+
+def freuid_score(
+    y_true: ArrayLike,
+    y_score: ArrayLike,
+    *,
+    bpcer_target: float = 0.01,
+) -> float:
+    """Return the official lower-is-better combined FREUID Score.
+
+    The two error components are converted to goodness values and combined by
+    their harmonic mean::
+
+        1 - 2 * (1 - AuDET) * (1 - APCER) / (2 - AuDET - APCER)
+    """
+
+    metrics = det_metrics(y_true, y_score, bpcer_target=bpcer_target)
+    goodness_audet = 1.0 - metrics.audet
+    goodness_apcer = 1.0 - metrics.apcer_at_bpcer
+    denominator = goodness_audet + goodness_apcer
+    if denominator <= 0.0:
+        return 1.0
+    return float(1.0 - 2.0 * goodness_audet * goodness_apcer / denominator)

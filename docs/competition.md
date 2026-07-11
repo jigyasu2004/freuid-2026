@@ -12,15 +12,26 @@ cross-document, cross-attack generalization.
 
 ## Evaluation
 
-The organizers describe two error measures:
+The official evaluator combines two error measures:
 
 - AuDET: area under the Detection Error Trade-off curve.
 - APCER at 1% BPCER: missed-attack rate at a production-relevant false-reject
   budget for bona-fide documents.
 
-The exact Kaggle implementation, interpolation/tie convention, leaderboard
-sort order, and any combined ranking rule still need to be copied from the
-authenticated competition page/evaluator. Do not optimize a guessed metric.
+Both components are lower-is-better in `[0, 1]`. Let
+`g_audet = 1 - AuDET` and `g_apcer = 1 - APCER@1%BPCER`. The minimized
+leaderboard score is:
+
+```text
+FREUID = 1 - 2 * g_audet * g_apcer / (g_audet + g_apcer)
+```
+
+The DET curve uses linear `[0,1] x [0,1]` axes, so AuDET equals
+`1 - ROC-AUC`. Tied predictions cross the threshold together. APCER at 1%
+BPCER is the lowest attainable APCER without exceeding the empirical 1% BPCER
+budget (there is no interpolation between confusion counts).
+
+Official implementation: https://www.kaggle.com/code/irelic1/freuid-score
 
 ## Confirmed submission contract
 
@@ -64,4 +75,3 @@ weights stay unchanged. Organizers inspect Git history.
 - https://freuid2026.microblink.com/
 - https://freuid2026.microblink.com/reproducibility.html
 - https://2026.ijcai.org/competitions/
-

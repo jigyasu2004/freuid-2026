@@ -1,0 +1,17 @@
+{
+  "id": "curiousiam/freuid-2026-data-audit",
+  "title": "FREUID 2026 data audit",
+  "code_file": "freuid_data_audit.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "the-freuid-challenge-2026-ijcai-ecai"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

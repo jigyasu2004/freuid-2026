@@ -1,0 +1,22 @@
+seed: 20260711
+data:
+  root: data/processed
+  image_size: 384
+validation:
+  # Replace with true metadata group fields after the data audit.
+  strategy: stratified_group_kfold
+  folds: 5
+  group_columns: []
+model:
+  architecture: convnext_small
+  pretrained: true
+  num_classes: 1
+train:
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  mixed_precision: true
+inference:
+  tta: [identity, horizontal_flip]
+

@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Competition data and generated artifacts must never be committed.
+data/
+artifacts/
+checkpoints/
+outputs/
+submissions/*.csv
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Local secrets.
+.env
+.env.*
+!.env.example
+kaggle.json
+access_token
+

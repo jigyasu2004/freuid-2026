@@ -41,6 +41,33 @@ Official implementation: https://www.kaggle.com/code/irelic1/freuid-score
 - Final Docker input is a flat `/data` image directory.
 - Final Docker output is `/submissions/submission.csv`.
 - Docker inference runs with `--network none`.
+- Docker inference must finish the official hidden test within six hours on a
+  single A100 GPU.
+
+## Data audit
+
+- 69,352 train JPEGs: 40,005 bona-fide and 29,347 fraudulent.
+- Five training document types: Benin DL, Egypt DL, Guinea DL, Mauritius ID,
+  and Mozambique DL.
+- 69,332 train rows are digital; only 20 are captured/recaptured.
+- 7,821 public-test JPEGs are currently available.
+- `sample_submission.csv` contains 142,818 ids; the remaining 134,997 hidden
+  images are released shortly before the deadline.
+- The private split emphasizes captured/physical examples and contains two
+  document types absent from both training and public test.
+
+The archive contains 77,186 JPEGs and three CSVs. It is 17.51 GB compressed
+(16.37 GiB uncompressed), exceeding local free space. Kaggle currently drops
+this competition when attached through notebook metadata, matching reports in
+the competition forum that the large input import stalls.
+
+## Public leaderboard warning
+
+The organizer confirmed a custom-evaluator bug: changing placeholder values on
+unreleased private rows can alter the displayed public score. Every experiment
+must therefore use the same `0.5` placeholder on every unavailable id. We do
+not infer the public/private membership, tune placeholders, or exploit this
+behavior. The public score is only an approximate within-team diagnostic.
 
 ## Confirmed eligibility and data rules
 

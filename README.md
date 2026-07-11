@@ -60,7 +60,17 @@ higher value meaning more confidence that the document is fraudulent.
 
 ## Status
 
-Project scaffolding and rule audit are in progress. Exact metric behavior,
-data schema, split statistics, and model selection will be updated after the
-authenticated Kaggle download is available.
+Authenticated data audit and baseline benchmarking are in progress.
 
+- Train: 69,352 images; 40,005 bona-fide and 29,347 fraudulent.
+- Training domains: five document types; 69,332 digital and only 20 captured.
+- Available public test: 7,821 images.
+- Full submission template: 142,818 ids, implying 134,997 private images are
+  released near the freeze.
+- Private evaluation: stronger captured/physical emphasis and two document
+  types absent from both train and public test.
+
+The archive is 17.51 GB compressed and does not fit the remaining local disk.
+Data is streamed selectively: the full public test plus a deterministic,
+balanced 10,017-image training subset. Final inference is designed to stream
+the later private archive without retaining all images locally.

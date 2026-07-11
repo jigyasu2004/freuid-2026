@@ -1,0 +1,37 @@
+# External resources and provenance
+
+All external resources must be public before use, license-compatible, cited in
+the final report, and available to every participant. Competition images are
+never redistributed.
+
+## Official metric
+
+- `irelic1/freuid-score`, Kaggle notebook, organizer-published metric
+  implementation.
+
+## Public initialization checkpoint under evaluation
+
+- Repository: https://github.com/hungpv297/freuid2026-submission
+- Commit inspected: `2927f711751ba304b3181078fe079d62dabda4d6`
+- License: MIT
+- Architecture: `maxvit_base_tf_512.in21k_ft_in1k`
+- Weight SHA-256 values:
+  - epoch 10: `5be208f06494adae71046295ccf27190aff41837f2d5f0a6f5ae4c66c3041d16`
+  - epoch 11: `bf3c9678b06f1ad6741f1d2443cb4d5c734576e0a166c1f37ffc405622b89583`
+  - epoch 12: `f078019a78660d40c7ad99d74630e9e1696e92437e92d8e86947739914a04e32`
+
+Use is limited to an explicitly cited diagnostic and initialization source.
+Any derived checkpoint is trained before the July 13 freeze using the
+competition training set only; test images are not used for weight updates.
+
+## Public capture-oriented reference under evaluation
+
+- Repository: https://github.com/hoppery/freuid-challenge-2026
+- Commit inspected: `79988e946d51145637dd2600853fb9ee3b538ed5`
+- License: MIT
+- The released capture card combines DINOv2/RegNet RGB features with a
+  high-pass trace-consistency branch. Its report uses public external captured
+  identity-document datasets. It is being benchmarked as a reference and
+  possible public pretrained component, not silently copied.
+
+No third-party weights, repositories, or datasets are committed here.

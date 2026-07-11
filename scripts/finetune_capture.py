@@ -294,8 +294,9 @@ def main() -> None:
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(payload) + "\n")
 
-    record({"stage": "initial", **{name: evaluate(model, loader, device) for name, loader in eval_loaders.items()}})
-    best_worst = float("inf")
+    initial_metrics = {name: evaluate(model, loader, device) for name, loader in eval_loaders.items()}
+    record({"stage": "initial", **initial_metrics})
+    best_worst = max(metric["freuid"] for metric in initial_metrics.values())
     for epoch in range(1, args.epochs + 1):
         model.train()
         started = time.time()

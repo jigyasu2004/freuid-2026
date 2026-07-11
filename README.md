@@ -85,6 +85,9 @@ tracked Markdown source with:
 uv run --with 'reportlab>=4,<5' python scripts/build_report.py
 ```
 
+Operational freeze and finalization gates are tracked in
+[`docs/freeze_checklist.md`](docs/freeze_checklist.md).
+
 ## Status
 
 Authenticated data audit and baseline benchmarking are complete; frozen

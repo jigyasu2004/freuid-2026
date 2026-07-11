@@ -60,7 +60,8 @@ higher value meaning more confidence that the document is fraudulent.
 
 ## Status
 
-Authenticated data audit and baseline benchmarking are in progress.
+Authenticated data audit and baseline benchmarking are complete; frozen
+private-track candidates are undergoing public-distribution diagnostics.
 
 - Train: 69,352 images; 40,005 bona-fide and 29,347 fraudulent.
 - Training domains: five document types; 69,332 digital and only 20 captured.
@@ -74,3 +75,8 @@ The archive is 17.51 GB compressed and does not fit the remaining local disk.
 Data is streamed selectively: the full public test plus a deterministic,
 balanced 10,017-image training subset. Final inference is designed to stream
 the later private archive without retaining all images locally.
+
+The first public diagnostic (three MaxViT checkpoints, four crops) scored
+`0.00115`. It is retained as a born-digital public hedge, not selected as the
+private model. Cross-corpus FantasyID validation instead selected two fixed
+capture-oriented blends before the code freeze; see `docs/experiments.md`.

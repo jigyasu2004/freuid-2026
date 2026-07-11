@@ -31,8 +31,17 @@ competition training set only; test images are not used for weight updates.
 - License: MIT
 - The released capture card combines DINOv2/RegNet RGB features with a
   high-pass trace-consistency branch. Its report uses public external captured
-  identity-document datasets. It is being benchmarked as a reference and
-  possible public pretrained component, not silently copied.
+  identity-document datasets. The private-track candidate uses only models 0
+  and 2 with fixed weights selected on FantasyID before private-test release.
+- Weight SHA-256 values:
+  - DINOv2-B 896: `990703a5bee241747b527fb4b3aa202f94e5871c100ca6cd1d2cd51308580e48`
+  - DINOv2-B 1120 (evaluated, excluded): `c61d1bd76080e4946b187b4330339062ad9107fb8847f73864412d497982714f`
+  - RegNetY-160 1120: `e30b6bcfa7636cefa7ae633884ceed290cbee11bcedbff57a77413ffc35699d0`
+- Public weight release: `weights-v1` in the repository's GitHub Releases.
+
+The exact upstream commit, architecture, release assets, and hashes are pinned
+so the final no-network image can be reproduced without relying on mutable
+third-party state.
 
 No third-party weights, repositories, or datasets are committed here.
 

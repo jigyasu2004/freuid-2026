@@ -30,10 +30,38 @@ only competition train images; no test images update weights.
 | --- | ---: | ---: | ---: |
 | Initialization | 0.00000 | 0.22216 | 0.00000 |
 | Epoch 1 | 0.00000 | 0.01937 | 0.00000 |
+| Epoch 2 | 0.00000 | 0.01132 | 0.00000 |
 
 Epoch-1 synthetic recapture submetrics: AuDET `0.006408`, APCER@1%BPCER
-`0.032`. Selection remains provisional until evaluation on the independent
-FantasyID captured proxy.
+`0.032`. Epoch-2 submetrics: AuDET `0.004554`, APCER@1%BPCER `0.018`.
+
+Independent FantasyID validation rejected both adapted checkpoints. Four-crop
+scores were `0.97334` for the unadapted epoch-12 initialization, `0.97500` for
+adaptation epoch 1, and `0.97327` for epoch 2. The apparent synthetic-holdout
+gain therefore did not transfer cross-corpus. These checkpoints are excluded
+from the private blend.
+
+## 2026-07-11 — independent capture-card evaluation
+
+The public MIT-licensed ETRI_MobilityAI capture card was evaluated on all 1,385
+rows of the current FantasyID test manifest (300 bona-fide and 1,085 attacks).
+No FantasyID image was used for training or weight updates.
+
+| Model / blend | FREUID | AuDET | APCER@1%BPCER |
+| --- | ---: | ---: | ---: |
+| DINOv2-B, 896 px | 0.72570 | 0.39035 | 0.82304 |
+| DINOv2-B, 1120 px | 1.00000 | 0.30722 | 1.00000 |
+| RegNetY-160, 1120 px | 0.31606 | 0.09649 | 0.44977 |
+| Equal three-model blend | 0.43509 | 0.15741 | 0.57512 |
+| Aggressive fixed blend (0.005, 0, 0.995) | **0.29232** | — | — |
+| Conservative fixed blend (0.015, 0, 0.985) | 0.31911 | — | — |
+
+The tiny DINOv2-896 component prevents catastrophic RegNet-only failures on
+the scan and Netherlands subgroups. Stratified bootstrap selection favored the
+aggressive blend on point score, mean, median, and 75th percentile. The
+conservative blend had the best 90th/95th-percentile tail risk. Both blends and
+their exact coefficients were frozen before private-test release; the public
+leaderboard is used only as a distribution diagnostic.
 
 ## Rejected shortcuts
 

@@ -12,7 +12,7 @@ data/
 artifacts/
 checkpoints/
 outputs/
-submissions/*.csv
+submissions/
 *.pt
 *.pth
 *.ckpt
@@ -24,4 +24,3 @@ submissions/*.csv
 !.env.example
 kaggle.json
 access_token
-

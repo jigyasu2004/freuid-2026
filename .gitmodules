@@ -1,0 +1,3 @@
+[submodule "third_party/etri_mobilityai"]
+	path = third_party/etri_mobilityai
+	url = https://github.com/hoppery/freuid-challenge-2026.git

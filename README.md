@@ -58,6 +58,25 @@ mounted at `/data`, and write `/submissions/submission.csv` with columns
 `id,label`. `id` is the filename stem; `label` is a finite fraud score, with a
 higher value meaning more confidence that the document is fraudulent.
 
+Clone submodules, build the frozen image, and run it without network access:
+
+```bash
+git clone --recurse-submodules <public-repository-url>
+cd freuid-2026
+docker build -t freuid-2026:freeze .
+mkdir -p output
+docker run --rm --gpus all --network none \
+  -v /absolute/path/to/flat-images:/data:ro \
+  -v "$PWD/output":/submissions \
+  freuid-2026:freeze
+```
+
+The default `aggressive` blend is `(0.005, 0.995)` over the pinned DINOv2-896
+and RegNetY-160 checkpoints. The independently frozen tail-risk hedge is
+selected with `-e FREUID_BLEND=conservative` and uses `(0.015, 0.985)`. Both
+variants were selected before private-test release; neither performs training,
+test-time adaptation, or network access.
+
 ## Status
 
 Authenticated data audit and baseline benchmarking are complete; frozen

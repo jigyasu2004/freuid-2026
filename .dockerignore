@@ -1,0 +1,10 @@
+.git
+.venv
+artifacts
+data
+submissions
+checkpoints
+__pycache__
+*.pt
+*.pth
+third_party/etri_mobilityai/.git

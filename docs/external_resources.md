@@ -35,3 +35,16 @@ competition training set only; test images are not used for weight updates.
   possible public pretrained component, not silently copied.
 
 No third-party weights, repositories, or datasets are committed here.
+
+## Independent captured proxy
+
+- FantasyID v1: https://doi.org/10.34777/c966-nn94
+- Authors: Pavel Korshunov, Amir Mohammadi, Vidit Vidit, Christophe Ecabert,
+  and Sébastien Marcel.
+- Public release: Zenodo record 17063366, published 2025-09-05.
+- Rights shown by Zenodo: CC BY 4.0 and CC0 components.
+- Intended use here: validation/model selection only; it is never mixed into
+  training. Its 13 fantasy document templates and physical print/capture
+  examples provide a legal, cross-corpus proxy for the private acquisition and
+  unseen-layout shift. Proxy performance is not assumed to equal private-test
+  performance.

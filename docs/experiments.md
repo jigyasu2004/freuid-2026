@@ -63,6 +63,25 @@ conservative blend had the best 90th/95th-percentile tail risk. Both blends and
 their exact coefficients were frozen before private-test release; the public
 leaderboard is used only as a distribution diagnostic.
 
+### Public-distribution diagnostic
+
+Both frozen capture blends were run on all 7,821 available public images. The
+two-model pass took 7 minutes 24 seconds on one local RTX 3090. Linear scaling
+to 134,997 private images is about 2 hours 8 minutes on the same, slower GPU,
+providing margin under the six-hour single-A100 limit.
+
+| Variant | Kaggle id | Public FREUID | Hidden rows |
+| --- | ---: | ---: | ---: |
+| Aggressive `(0.005, 0, 0.995)` | `54585392` | **0.13701** | 134,997 fixed to 0.5 |
+| Conservative `(0.015, 0, 0.985)` | `54585394` | 0.14068 | 134,997 fixed to 0.5 |
+
+The public scores are expected to trail the born-digital MaxViT diagnostic
+because these candidates target the organizer-described private acquisition
+shift. The aggressive blend improves the upstream capture card's reported
+public score of about `0.169` while also winning the independent proxy point
+estimate. It remains the default private candidate; the conservative variant
+is a pre-frozen tail-risk hedge.
+
 ## Rejected shortcuts
 
 - File size/JPEG header features reached random performance when document type

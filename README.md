@@ -77,6 +77,14 @@ selected with `-e FREUID_BLEND=conservative` and uses `(0.015, 0.985)`. Both
 variants were selected before private-test release; neither performs training,
 test-time adaptation, or network access.
 
+The required technical report is available as
+[`docs/technical_report.pdf`](docs/technical_report.pdf). Rebuild it from the
+tracked Markdown source with:
+
+```bash
+uv run --with 'reportlab>=4,<5' python scripts/build_report.py
+```
+
 ## Status
 
 Authenticated data audit and baseline benchmarking are complete; frozen
@@ -99,3 +107,8 @@ The first public diagnostic (three MaxViT checkpoints, four crops) scored
 `0.00115`. It is retained as a born-digital public hedge, not selected as the
 private model. Cross-corpus FantasyID validation instead selected two fixed
 capture-oriented blends before the code freeze; see `docs/experiments.md`.
+
+The frozen aggressive and conservative capture blends score `0.13701` and
+`0.14068` on the born-digital public leaderboard. Their shared two-model pass
+took 7 minutes 24 seconds for 7,821 images on an RTX 3090, extrapolating to
+about 2 hours 8 minutes for the hidden image count on the same GPU.

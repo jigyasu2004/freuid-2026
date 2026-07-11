@@ -92,3 +92,17 @@ is a pre-frozen tail-risk hedge.
   they are not evidence of sample leakage and are not used for predictions.
 - Public hidden-row placeholder tuning is forbidden and technically invalid
   because the organizer confirmed evaluator cross-talk.
+
+## 2026-07-11 — rejected unseen-FDA hedge
+
+The two additional frozen models from the public ETRI_MobilityAI unseen-FDA
+card were hash-verified and evaluated on the same untouched FantasyID manifest.
+The large FDA ViT and ConvNeXt models each scored `1.00000`; their equal blend
+scored `0.99451` (AuDET `0.58767`, APCER@1%BPCER `0.99724`). Adding them equally
+to the accepted capture pair degraded the score to `0.96057`. Their signals
+also had low or negative rank correlation with the strongest capture model,
+but this was harmful rather than complementary at the strict operating point.
+
+This hedge is rejected before private-test release. It is not packaged, not
+submitted, and not eligible for post-freeze resurrection based on private-test
+inspection.

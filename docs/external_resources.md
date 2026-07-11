@@ -43,6 +43,10 @@ The exact upstream commit, architecture, release assets, and hashes are pinned
 so the final no-network image can be reproduced without relying on mutable
 third-party state.
 
+The same release's two-model unseen-FDA card was also hash-verified and tested
+as a possible hedge, then rejected because it scored `0.99451` on the current
+FantasyID proxy. Those weights are not part of the final solution.
+
 No third-party weights, repositories, or datasets are committed here.
 
 ## Independent captured proxy

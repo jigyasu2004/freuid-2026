@@ -206,8 +206,12 @@ def main() -> None:
     available = {path.stem for path in args.images.glob("*.jpeg")}
     labels = labels[labels.id.astype(str).isin(available)].copy()
     labels["stratum"] = labels["type"].astype(str) + ":" + labels["label"].astype(str)
+    # Never adapt on the scarce real captured rows. Keep all of them as a
+    # named stress slice and split only the digital rows for the main audit.
+    real_capture = labels[~labels["is_digital"]].copy()
+    digital = labels[labels["is_digital"]].copy()
     train, validation = train_test_split(
-        labels, test_size=0.10, random_state=args.seed, stratify=labels["stratum"]
+        digital, test_size=0.10, random_state=args.seed, stratify=digital["stratum"]
     )
 
     checkpoint = torch.load(args.init, map_location="cpu", weights_only=False)
@@ -257,6 +261,13 @@ def main() -> None:
             pin_memory=True,
             worker_init_fn=worker_init,
         ),
+        "real_capture": DataLoader(
+            FraudDataset(real_capture, args.images, image_size, training=False, seed=args.seed),
+            batch_size=args.batch_size * 2,
+            num_workers=args.workers,
+            pin_memory=True,
+            worker_init_fn=worker_init,
+        ),
     }
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -289,7 +300,7 @@ def main() -> None:
             scheduler.step()
             running += float(loss.detach())
         metrics = {name: evaluate(model, loader, device) for name, loader in eval_loaders.items()}
-        worst = max(metrics["clean"]["freuid"], metrics["capture"]["freuid"])
+        worst = max(metric["freuid"] for metric in metrics.values())
         record(
             {
                 "stage": "epoch",

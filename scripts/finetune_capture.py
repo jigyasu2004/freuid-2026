@@ -144,7 +144,13 @@ class FraudDataset(Dataset):
         image = cv2.imread(str(self.image_dir / f"{row.id}.jpeg"), cv2.IMREAD_COLOR)
         if image is None:
             raise RuntimeError(f"failed to decode {row.id}")
-        rng = np.random.default_rng(self.seed + index) if not self.training else np.random.default_rng()
+        # Training workers receive deterministic NumPy seeds in ``worker_init``;
+        # draw a child seed instead of using OS entropy on every sample.
+        rng = (
+            np.random.default_rng(self.seed + index)
+            if not self.training
+            else np.random.default_rng(int(np.random.randint(0, 2**32 - 1)))
+        )
         do_capture = self.force_capture or (self.training and rng.random() < self.capture_probability)
         if do_capture:
             image = recapture(image, rng)
@@ -314,4 +320,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

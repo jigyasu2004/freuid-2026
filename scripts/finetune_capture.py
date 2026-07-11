@@ -301,7 +301,7 @@ def main() -> None:
         model.train()
         started = time.time()
         running = 0.0
-        for images, labels_batch in train_loader:
+        for step, (images, labels_batch) in enumerate(train_loader, start=1):
             images = images.to(device, non_blocking=True, memory_format=torch.channels_last)
             labels_batch = labels_batch.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
@@ -312,6 +312,17 @@ def main() -> None:
             optimizer.step()
             scheduler.step()
             running += float(loss.detach())
+            if step % 100 == 0:
+                record(
+                    {
+                        "stage": "progress",
+                        "epoch": epoch,
+                        "step": step,
+                        "steps": len(train_loader),
+                        "loss_mean": running / step,
+                        "seconds": time.time() - started,
+                    }
+                )
         metrics = {name: evaluate(model, loader, device) for name, loader in eval_loaders.items()}
         worst = max(metric["freuid"] for metric in metrics.values())
         record(

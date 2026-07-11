@@ -153,6 +153,18 @@ class FraudDataset(Dataset):
         )
         do_capture = self.force_capture or (self.training and rng.random() < self.capture_probability)
         if do_capture:
+            # Generate capture artifacts at a moderate pre-resize resolution.
+            # The source images are up to 1585 px wide; doing every warp/noise
+            # operation there starves the GPU without creating useful detail
+            # for a 512 px model input.
+            max_side = int(round(self.image_size * 1.5))
+            if max(image.shape[:2]) > max_side:
+                scale = max_side / max(image.shape[:2])
+                image = cv2.resize(
+                    image,
+                    (max(32, int(round(image.shape[1] * scale))), max(32, int(round(image.shape[0] * scale)))),
+                    interpolation=cv2.INTER_AREA,
+                )
             image = recapture(image, rng)
         if self.training and rng.random() < 0.5:
             image = image[:, ::-1]

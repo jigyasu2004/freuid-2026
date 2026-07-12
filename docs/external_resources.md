@@ -47,6 +47,15 @@ The same release's two-model unseen-FDA card was also hash-verified and tested
 as a possible hedge, then rejected because it scored `0.99451` on the current
 FantasyID proxy. Those weights are not part of the final solution.
 
+## Evaluated and excluded public checkpoint
+
+- Repository: https://github.com/mittalpk/ARGUS
+- License: Apache-2.0
+- Checkpoint evaluated: `champion_efficientnet_b4.pth`, SHA-256
+  `c5039239872867a2ca18220e5bad790981e5061430f9fb5333a5472b2ccd520f`
+- Result: rejected on the independent captured proxy (FREUID `1.00000`), so
+  it is not included in inference, Docker, or a final submission.
+
 No third-party weights, repositories, or datasets are committed here.
 
 ## Independent captured proxy

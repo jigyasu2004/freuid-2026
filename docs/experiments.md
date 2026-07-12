@@ -106,3 +106,25 @@ but this was harmful rather than complementary at the strict operating point.
 This hedge is rejected before private-test release. It is not packaged, not
 submitted, and not eligible for post-freeze resurrection based on private-test
 inspection.
+
+## 2026-07-12 — rejected public-model and inference-time candidates
+
+All tests below use the untouched 1,385-row FantasyID proxy. They do not use
+private images or labels.
+
+- The public Apache-2.0 ARGUS EfficientNet-B4 checkpoint
+  (`c5039239872867a2ca18220e5bad790981e5061430f9fb5333a5472b2ccd520f`)
+  scored `1.00000`. Every probability blend including it was worse than the
+  accepted two-model capture blend, so it is excluded.
+- JPEG quality-90 inference gave the RegNet a marginal standalone improvement
+  (`0.31525` versus `0.31606`), but its best two-model blend was `0.30398`,
+  worse than the accepted aggressive blend (`0.29231`). It is excluded.
+- Horizontal-flip inference produced an attractive point score of `0.27570`,
+  but its scan subgroup rose from `0.47381` to `0.62486`. A 1,000-resample
+  stratified bootstrap gave mean/90th/95th-percentile scores of `0.34265`,
+  `0.55112`, and `0.56768`, compared with `0.30154`, `0.37243`, and `0.38591`
+  for the accepted aggressive blend. It is excluded.
+
+These candidates are deliberately not submitted, packaged, or eligible for
+post-release selection. The frozen aggressive and conservative original-view
+blends remain the only final candidates.

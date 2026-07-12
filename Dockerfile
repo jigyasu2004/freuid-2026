@@ -15,9 +15,9 @@ WORKDIR /app
 RUN pip3 install --no-cache-dir --break-system-packages \
         torch==2.12.0 --index-url https://download.pytorch.org/whl/cu130 && \
     pip3 install --no-cache-dir --break-system-packages \
-        timm==1.0.27 albumentations==2.0.8 opencv-python-headless==4.13.0 \
+        timm==1.0.27 albumentations==2.0.8 opencv-python-headless==4.13.0.92 \
         numpy==2.4.6 pandas==3.0.3 scipy==1.17.1 scikit-learn==1.9.0 \
-        pillow==12.2.0 pyyaml==6.0.2 pyarrow
+        pillow==12.2.0 pyyaml==6.0.3 pyarrow==24.0.0
 
 COPY third_party/etri_mobilityai/src/ /app/third_party/etri_mobilityai/src/
 COPY third_party/etri_mobilityai/scripts/docker_infer.py \
@@ -37,5 +37,8 @@ RUN set -eu; \
     } >/tmp/weights.sha256; \
     sha256sum -c /tmp/weights.sha256; \
     rm /tmp/weights.sha256
+
+ENV HOME=/home/ubuntu
+USER 1000
 
 ENTRYPOINT ["python3", "/app/scripts/docker_infer.py"]

@@ -27,7 +27,7 @@ competition training set only; test images are not used for weight updates.
 ## Public capture-oriented reference under evaluation
 
 - Repository: https://github.com/hoppery/freuid-challenge-2026
-- Commit inspected: `79988e946d51145637dd2600853fb9ee3b538ed5`
+- Commit inspected: `30cec9f71791f43ba187d551479ccb4adfe612cc`
 - License: MIT
 - The released capture card combines DINOv2/RegNet RGB features with a
   high-pass trace-consistency branch. Its report uses public external captured

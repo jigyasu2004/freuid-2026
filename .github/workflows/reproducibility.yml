@@ -39,6 +39,7 @@ jobs:
       - name: Exercise entrypoint without network
         run: |
           mkdir -p .ci-empty-data .ci-output
+          chmod 0777 .ci-output
           docker run --rm --network none \
             -v "$PWD/.ci-empty-data:/data:ro" \
             -v "$PWD/.ci-output:/submissions" \

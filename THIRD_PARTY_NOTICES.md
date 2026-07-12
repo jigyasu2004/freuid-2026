@@ -4,7 +4,7 @@ The final capture-oriented inference implementation is included as the pinned
 Git submodule `third_party/etri_mobilityai`:
 
 - Project: `hoppery/freuid-challenge-2026`
-- Commit: `79988e946d51145637dd2600853fb9ee3b538ed5`
+- Commit: `30cec9f71791f43ba187d551479ccb4adfe612cc`
 - Copyright: its respective contributors
 - License: MIT; the license text is retained in the submodule
 

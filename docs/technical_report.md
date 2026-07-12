@@ -45,7 +45,7 @@ point motivates attention to worst-domain failures rather than average AUC.
 
 The final candidate uses two pretrained Double-Trace Consistency (DTC)
 classifiers from the public ETRI_MobilityAI FREUID release, pinned at commit
-79988e946d51145637dd2600853fb9ee3b538ed5. Each classifier fuses an RGB
+30cec9f71791f43ba187d551479ccb4adfe612cc. Each classifier fuses an RGB
 backbone with a forensic branch formed from high-pass residuals. The branch
 encodes both a global trace feature and spatial patch embeddings; distribution
 statistics of patch similarities capture whether acquisition traces remain

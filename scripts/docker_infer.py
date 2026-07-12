@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -44,13 +45,18 @@ def main() -> None:
     weights = BLENDS[variant]
     upstream = load_upstream()
     data_dir = os.environ.get("FREUID_DATA_DIR", "/data")
-    output_dir = Path(os.environ.get("FREUID_OUT_DIR", "/submissions"))
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = Path(
+        os.environ.get("FREUID_OUTPUT_DIR", os.environ.get("FREUID_OUT_DIR", "/submissions"))
+    )
+    submission_path = Path(
+        os.environ.get("FREUID_SUBMISSION_PATH", str(output_dir / "submission.csv"))
+    )
+    submission_path.parent.mkdir(parents=True, exist_ok=True)
 
     frame = upstream.index_data(data_dir)
     print(f"[freuid] {len(frame)} images | device={upstream.DEVICE} | blend={variant}")
     if frame.empty:
-        pd.DataFrame(columns=["id", "label"]).to_csv(output_dir / "submission.csv", index=False)
+        pd.DataFrame(columns=["id", "label"]).to_csv(submission_path, index=False)
         return
 
     per_model = [upstream.run_one(str(checkpoint), frame) for checkpoint in CHECKPOINTS]
@@ -66,9 +72,14 @@ def main() -> None:
 
     submission = pd.DataFrame({"id": frame.image_id.astype(str), "label": labels})
     submission.label = submission.label.fillna(FILL).clip(0.0, 1.0)
-    submission.to_csv(output_dir / "submission.csv", index=False)
-    print(f"[freuid] wrote {len(submission)} rows to {output_dir / 'submission.csv'}")
+    upstream._validate(submission, set(frame.image_id.astype(str)))
+    submission.to_csv(submission_path, index=False)
+    print(f"[freuid] wrote {len(submission)} rows to {submission_path}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc

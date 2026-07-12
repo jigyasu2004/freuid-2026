@@ -1,0 +1,46 @@
+name: Reproducibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+
+  docker-no-network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build hash-verified inference image
+        run: docker build --progress=plain -t freuid-2026:ci .
+      - name: Exercise entrypoint without network
+        run: |
+          mkdir -p .ci-empty-data .ci-output
+          docker run --rm --network none \
+            -v "$PWD/.ci-empty-data:/data:ro" \
+            -v "$PWD/.ci-output:/submissions" \
+            freuid-2026:ci
+          test "$(cat .ci-output/submission.csv)" = "id,label"

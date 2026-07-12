@@ -14,10 +14,11 @@ Last updated: 2026-07-11 UTC.
 - [x] Add Docker build/run documentation and technical report PDF.
 - [x] Record negative results and remove rejected models from the final package.
 - [x] Run unit tests, lint, CSV integrity checks, and a local GPU inference smoke test.
-- [ ] Create and push the public GitHub repository. Blocked on an authenticated
-  GitHub CLI or equivalent GitHub repository credentials.
+- [x] Create and push the public GitHub repository at
+  `https://github.com/jigyasu2004/freuid-2026`.
 - [ ] Build and execute the Docker image with `--network none`. The host has no
-  Docker-compatible runtime installed; the Python entrypoint itself passed.
+  Docker-compatible runtime installed; a GitHub-hosted build/smoke workflow is
+  running, and the Python entrypoint itself passed both frozen variants.
 
 ## July 13 private release — inference only
 

@@ -16,9 +16,9 @@ Last updated: 2026-07-11 UTC.
 - [x] Run unit tests, lint, CSV integrity checks, and a local GPU inference smoke test.
 - [x] Create and push the public GitHub repository at
   `https://github.com/jigyasu2004/freuid-2026`.
-- [ ] Build and execute the Docker image with `--network none`. The host has no
-  Docker-compatible runtime installed; a GitHub-hosted build/smoke workflow is
-  running, and the Python entrypoint itself passed both frozen variants.
+- [x] Build and execute the Docker image with `--network none`. GitHub Actions
+  run `29176985014` completed both the clean Docker contract and quality jobs;
+  the Python entrypoint also passed local GPU smoke tests for both variants.
 
 ## July 13 private release — inference only
 

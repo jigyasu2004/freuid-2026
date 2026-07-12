@@ -6,9 +6,9 @@ Team name: curiousiam
 Kaggle usernames: curiousiam
 Final Kaggle submission: [FILL AFTER FINAL PRIVATE INFERENCE]
 
-Repository (public): https://github.com/curiousiam/freuid-2026
+Repository (public): https://github.com/jigyasu2004/freuid-2026
 Commit SHA: [FILL WITH FINAL 40-CHAR SHA]
-Technical report (PDF): https://github.com/curiousiam/freuid-2026/blob/main/docs/technical_report.pdf
+Technical report (PDF): https://github.com/jigyasu2004/freuid-2026/blob/main/docs/technical_report.pdf
 
 We confirm this repository at the stated commit reproduces our selected final
 submission and complies with the competition rules.

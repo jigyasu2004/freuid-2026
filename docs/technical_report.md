@@ -4,7 +4,7 @@ Team: curiousiam
 
 Kaggle username: curiousiam
 
-Repository: https://github.com/curiousiam/freuid-2026
+Repository: https://github.com/jigyasu2004/freuid-2026
 
 Frozen commit: supplied in the official Kaggle reproducibility reply
 
@@ -129,7 +129,7 @@ baked into the image. Inference runs with --network none and pretrained=False.
 
 Reproduction commands are:
 
-- git clone --recurse-submodules https://github.com/curiousiam/freuid-2026
+- git clone --recurse-submodules https://github.com/jigyasu2004/freuid-2026
 - docker build -t freuid-2026:freeze .
 - docker run --rm --gpus all --network none -v IMAGES:/data:ro -v OUTPUT:/submissions freuid-2026:freeze
 

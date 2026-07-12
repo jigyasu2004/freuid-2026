@@ -61,7 +61,7 @@ higher value meaning more confidence that the document is fraudulent.
 Clone submodules, build the frozen image, and run it without network access:
 
 ```bash
-git clone --recurse-submodules <public-repository-url>
+git clone --recurse-submodules https://github.com/jigyasu2004/freuid-2026
 cd freuid-2026
 docker build -t freuid-2026:freeze .
 mkdir -p output
